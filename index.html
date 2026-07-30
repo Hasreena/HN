@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Friendship Day, Dinosaur! 🦕🐼</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a1813;
+      --forest-green: #143527;
+      --accent-gold: #e2b04c;
+      --accent-gold-light: #f7d788;
+      --paper-bg: #faf4e8;
+      --text-dark: #2c251e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #183e2e 0%, #0c2017 60%, #050d09 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      color: #fff;
+      padding: 20px;
+    }
+
+    /* Forest Sparkles & Floating Leaves Canvas */
+    #forestCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Book Stage */
+    .stage {
+      position: relative;
+      z-index: 10;
+      perspective: 1600px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    /* Book Container */
+    .book {
+      width: 340px;
+      height: 480px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), width 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+    }
+
+    .book.open {
+      width: 680px;
+      transform: translateX(0);
+    }
+
+    /* Pages Styling */
+    .page {
+      position: absolute;
+      width: 340px;
+      height: 100%;
+      top: 0;
+      background: var(--paper-bg);
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    /* Front Cover */
+    .cover-front {
+      right: 0;
+      background: linear-gradient(135deg, #1b4734 0%, #0d2a1d 100%);
+      border: 3px solid var(--accent-gold);
+      border-radius: 12px;
+      transform-origin: left center;
+      transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 0 30px rgba(226, 176, 76, 0.15);
+    }
+
+    .book.open .cover-front {
+      transform: rotateY(-180deg);
+    }
+
+    .cover-border {
+      border: 2px dashed var(--accent-gold);
+      border-radius: 8px;
+      padding: 30px 15px;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cover-icons {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    }
+
+    .cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      color: var(--accent-gold-light);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .cover-subtitle {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .tap-prompt {
+      margin-top: 35px;
+      background: rgba(226, 176, 76, 0.15);
+      border: 1px solid var(--accent-gold);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: var(--accent-gold-light);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* Inside Left Page */
+    .page-left {
+      left: 0;
+      border-radius: 12px 0 0 12px;
+      background: linear-gradient(to right, #e8dfcf, #faf4e8 10%);
+      padding: 35px 25px;
+      border-right: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--text-dark);
+    }
+
+    .badge-9yr {
+      background: #143527;
+      color: var(--accent-gold-light);
+      font-family: 'Cinzel', serif;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+    }
+
+    .stats-container {
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .stat-item {
+      background: rgba(20, 53, 39, 0.05);
+      border: 1px solid rgba(20, 53, 39, 0.15);
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: #3a4a40;
+    }
+
+    .stat-item strong {
+      color: #143527;
+      font-size: 1.1rem;
+      display: block;
+    }
+
+    /* Inside Right Page */
+    .page-right {
+      right: 0;
+      border-radius: 0 12px 12px 0;
+      background: linear-gradient(to left, #e8dfcf, #faf4e8 10%);
+      padding: 35px 28px;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .letter-header {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      color: #143527;
+      border-bottom: 2px solid var(--accent-gold);
+      padding-bottom: 6px;
+      margin-bottom: 15px;
+    }
+
+    .letter-body {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #3b322a;
+    }
+
+    .letter-body p {
+      margin-bottom: 12px;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    .signature .valediction {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    .signature .name {
+      font-family: 'Caveat', cursive;
+      font-size: 2.2rem;
+      color: #143527;
+      line-height: 1;
+    }
+
+    /* Responsive adjustment for small phones */
+    @media (max-width: 720px) {
+      .book.open {
+        width: 320px;
+        height: auto;
+        min-height: 520px;
+      }
+      .book.open .cover-front {
+        display: none;
+      }
+      .book.open .page-left {
+        display: none;
+      }
+      .book.open .page-right {
+        position: relative;
+        width: 100%;
+        border-radius: 12px;
+      }
+    }
+
+    /* Interactive Sparkle Click Effect */
+    .click-sparkle {
+      position: fixed;
+      pointer-events: none;
+      animation: floatSparkle 1.2s ease-out forwards;
+      z-index: 9999;
+      font-size: 1.5rem;
+    }
+
+    @keyframes floatSparkle {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+      100% { opacity: 0; transform: translate(-50%, -100px) scale(1.4); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Forest & Sparkles Canvas -->
+  <canvas id="forestCanvas"></canvas>
+
+  <div class="stage">
+    <div class="book" id="storyBook" onclick="openBook()">
+      
+      <!-- Inside Left Page -->
+      <div class="page page-left">
+        <div class="badge-9yr">9 YEARS & COUNTING</div>
+        <div style="font-size: 2.5rem; margin: 10px 0;">🦕 🎋 🐼</div>
+        
+        <div class="stats-container">
+          <div class="stat-item">
+            <strong>3,287+ Days</strong>
+            of non-stop friendship
+          </div>
+          <div class="stat-item">
+            <strong>Countless Laughs</strong>
+            & endless inside jokes
+          </div>
+          <div class="stat-item">
+            <strong>1 Unbreakable Bond</strong>
+            that only gets stronger
+          </div>
+        </div>
+      </div>
+
+      <!-- Inside Right Page (Letter) -->
+      <div class="page page-right">
+        <div>
+          <div class="letter-header">Happy Friendship Day! ✨</div>
+          <div class="letter-body">
+            <p>To my favorite Dinosaur 🦕,</p>
+            <p>Can you believe it’s been 9 whole years? Nine years of unforgettable moments, shared laughter, chaotic adventures, and a friendship that has stayed true through it all.</p>
+            <p>Thank you for being the calm to my crazy, the best listener, and the truest friend anyone could ever ask for. Life is so much brighter with you in it!</p>
+          </div>
+        </div>
+
+        <div class="signature">
+          <div class="valediction">Forever your buddy,</div>
+          <div class="name">Panda 🐼</div>
+        </div>
+      </div>
+
+      <!-- Front Cover -->
+      <div class="page cover-front">
+        <div class="cover-border">
+          <div class="cover-icons">🐼 🌿 🦕</div>
+          <h1 class="cover-title">The 9-Year<br>Chronicles</h1>
+          <p class="cover-subtitle">Friendship Edition</p>
+          <div class="tap-prompt">📖 Tap to Open Book</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Canvas Forest Particles & Leaves
+    const canvas = document.getElementById('forestCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class LeafParticle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 12 + 8;
+        this.speedY = Math.random() * 1 + 0.3;
+        this.speedX = Math.sin(this.y) * 0.8;
+        this.opacity = Math.random() * 0.7 + 0.3;
+        this.symbol = ['🌿', '🎋', '✨', '🍃', '💫'][Math.floor(Math.random() * 5)];
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += Math.sin(this.y * 0.02) * 0.5;
+        if (this.y > canvas.height + 20) {
+          this.y = -20;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+
+      draw() {
+        ctx.globalAlpha = this.opacity;
+        ctx.font = `${this.size}px serif`;
+        ctx.fillText(this.symbol, this.x, this.y);
+      }
+    }
+
+    for (let i = 0; i < 35; i++) {
+      particles.push(new LeafParticle());
+    }
+
+    function animateForest() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateForest);
+    }
+    animateForest();
+
+    // Toggle Book Open / Close Logic
+    function openBook() {
+      const book = document.getElementById('storyBook');
+      book.classList.toggle('open');
+    }
+
+    // Interactive Tap Sparkles
+    document.addEventListener('click', (e) => {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'click-sparkle';
+      sparkle.innerHTML = ['✨', '🌿', '💚', '🎋', '⭐'][Math.floor(Math.random() * 5)];
+      sparkle.style.left = `${e.clientX}px`;
+      sparkle.style.top = `${e.clientY}px`;
+      document.body.appendChild(sparkle);
+
+      setTimeout(() => sparkle.remove(), 1200);
+    });
+  </script>
+</body>
+</html>
